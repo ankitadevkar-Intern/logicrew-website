@@ -6,6 +6,7 @@ import heroDock1400 from './assets/hero-dock-1400.webp'
 import DeliveryMap from './DeliveryMap'
 import Reveal from './Reveal'
 import { Faq, Testimonials } from './Blocks'
+import CountUp from './CountUp'
 import { industries, integrations, services, stats, steps } from './content'
 
 export default function Home() {
@@ -45,7 +46,7 @@ export default function Home() {
         </section>
 
         <section className="stats">
-          {stats.map(([n, l], i) => (<Reveal key={l} delay={i * 100}><strong>{n}</strong><span>{l}</span></Reveal>))}
+          {stats.map(([n, l], i) => (<Reveal key={l} delay={i * 100}><strong><CountUp value={n} /></strong><span>{l}</span></Reveal>))}
         </section>
 
         <section id="coverage" className="section reach">
