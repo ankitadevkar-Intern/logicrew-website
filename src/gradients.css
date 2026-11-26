@@ -1,0 +1,36 @@
+/* Colour grading + gradient backgrounds. Import this LAST so it overrides flat colours. */
+
+/* Page: soft colour wash instead of flat grey */
+body{background:
+  radial-gradient(900px 520px at 6% -4%,rgba(19,138,138,.13),transparent 60%),
+  radial-gradient(800px 520px at 100% 8%,rgba(242,183,5,.11),transparent 60%),
+  var(--paper)}
+@media(min-width:800px){body{background-attachment:fixed}}
+
+/* Hero: colour glows + faint dot grid */
+.hero{position:relative;background:
+  radial-gradient(620px 380px at 88% 32%,rgba(19,138,138,.20),transparent 70%),
+  radial-gradient(520px 320px at 8% 92%,rgba(242,183,5,.16),transparent 70%)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(16,34,43,.14) 1px,transparent 1.3px);background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(to bottom,#000 20%,transparent 95%);mask-image:linear-gradient(to bottom,#000 20%,transparent 95%)}
+.hero>*{position:relative;z-index:1}
+
+/* Stats strip: slowly drifting dark-to-teal gradient */
+.stats{background:linear-gradient(120deg,#10222B 0%,#0e3b3f 55%,#138A8A 135%);background-size:200% 200%;animation:gradient-drift 14s ease-in-out infinite alternate}
+@keyframes gradient-drift{to{background-position:100% 50%}}
+
+/* How it works */
+.dark{background:
+  radial-gradient(520px 320px at 100% 0%,rgba(242,183,5,.28),transparent 70%),
+  linear-gradient(135deg,#0d6264,#138A8A 55%,#1aa79a)}
+
+/* Banner, page headers, CTA, footer */
+.banner{background:linear-gradient(135deg,#DDE7E5,#f2f7f6 60%,#fff3cf)}
+.page-head{background:linear-gradient(120deg,#DDE7E5,#eaf3f1 55%,#fdf3cf)}
+.cta{background:
+  radial-gradient(720px 300px at 50% 125%,rgba(242,183,5,.38),transparent 70%),
+  linear-gradient(135deg,#10222B,#0e3b3f)}
+footer{background:linear-gradient(180deg,#10222B,#0b1a21)}
+
+@media(prefers-reduced-motion:reduce){.stats{animation:none}}

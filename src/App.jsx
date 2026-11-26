@@ -10,6 +10,7 @@ import './App.css'
 import './visuals.css'
 import './pages.css'
 import ServicesMenu from './ServicesMenu'
+import './gradients.css'
 
 export default function App() {
   const [open, setOpen] = useState(false)
